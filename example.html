@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SecureText | Enterprise-grade Encryption</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary:#1e3c72;
+      --secondary:#2a5298;
+      --light:#f8f9fc;
+      --dark:#222;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Poppins',sans-serif;color:var(--dark);}
+    header{
+      position:fixed;top:0;left:0;width:100%;z-index:100;
+      backdrop-filter:blur(10px);background:rgba(255,255,255,.85);
+      border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;
+      padding:14px 30px;
+    }
+    header h1{font-size:1.3rem;font-weight:600;color:var(--primary);display:flex;align-items:center;}
+    header h1 img{height:28px;margin-right:8px;}
+    header nav a{margin-left:20px;text-decoration:none;color:#333;font-weight:500;}
+    section{padding:100px 20px;}
+    .hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;padding-top:120px;}
+    .hero-text{flex:1 1 400px;padding:20px 40px;}
+    .hero-text h2{font-size:2.5rem;margin-bottom:20px;}
+    .hero-text p{font-size:1.1rem;margin-bottom:25px;}
+    .hero-text .cta button{margin-right:15px;}
+    .hero-img{flex:1 1 400px;text-align:center;padding:20px;}
+    .hero-img img{max-width:100%;border-radius:20px;box-shadow:0 12px 30px rgba(0,0,0,.3);}
+    .features{background:var(--light);text-align:center;}
+    .features h3{font-size:2rem;margin-bottom:40px;color:var(--primary);}
+    .feature-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;}
+    .feature{background:#fff;padding:30px;border-radius:16px;width:280px;box-shadow:0 8px 25px rgba(0,0,0,.08);}
+    .feature img{height:50px;margin-bottom:15px;}
+    .feature h4{margin:10px 0;font-size:1.2rem;color:var(--primary);}
+    .app{background:url('https://www.transparenttextures.com/patterns/cubes.png') repeat,
+      linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;}
+    .card{background:rgba(255,255,255,.95);border-radius:20px;margin:auto;max-width:650px;padding:30px;
+      box-shadow:0 12px 40px rgba(0,0,0,.3);color:var(--dark);}
+    .card h2{text-align:center;margin-bottom:20px;font-size:1.6rem;color:var(--primary);}
+    label{font-weight:600;display:block;margin:15px 0 6px;}
+    textarea,input{width:100%;padding:12px;border:1px solid #ccc;border-radius:12px;font-size:14px;}
+    textarea:focus,input:focus{border-color:var(--primary);outline:none;}
+    .buttons{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
+    button{padding:10px 20px;border:none;border-radius:10px;cursor:pointer;font-weight:600;
+      display:flex;align-items:center;gap:6px;transition:.3s;}
+    button:hover{transform:translateY(-2px);}
+    .primary{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;}
+    .secondary{background:#eee;color:#333;}
+    .output{margin-top:20px;padding:15px;background:#f5f7fb;border-radius:12px;min-height:80px;
+      font-family:monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;border:1px solid #ddd;}
+    footer{background:#111;color:#bbb;text-align:center;padding:25px;}
+    footer a{color:#bbb;margin:0 10px;text-decoration:none;}
+    .toast{position:fixed;bottom:20px;right:20px;background:#333;color:#fff;padding:12px 20px;
+      border-radius:12px;opacity:0;transform:translateY(20px);transition:all .3s;}
+    .toast.show{opacity:1;transform:translateY(0);}
+    .success{background:#28a745;} .error{background:#e63946;}
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <h1><img src="https://img.icons8.com/ios-filled/50/1e3c72/lock--v1.png"/> SecureText</h1>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#app">App</a>
+      <a href="#about">About</a>
+      <a href="#policy">Policy</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <h2>Secure your text with enterprise-grade encryption</h2>
+      <p>Client-side AES-256 encryption. Your secrets never leave your device.</p>
+      <div class="cta">
+        <button class="primary" onclick="goto('app')">🔐 Try Now</button>
+        <button class="secondary" onclick="goto('about')">Learn More</button>
+      </div>
+    </div>
+    <div class="hero-img"><img src="https://img.icons8.com/clouds/500/lock--v1.png" alt="Encryption"/></div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="features">
+    <h3>Why Choose SecureText?</h3>
+    <div class="feature-cards">
+      <div class="feature"><img src="https://img.icons8.com/color/96/lock-2.png"/><h4>AES-256 Encryption</h4><p>Military-grade cryptography ensures your data stays safe.</p></div>
+      <div class="feature"><img src="https://img.icons8.com/color/96/private.png"/><h4>100% Private</h4><p>All encryption & decryption happen on your device.</p></div>
+      <div class="feature"><img src="https://img.icons8.com/color/96/download.png"/><h4>Easy Export</h4><p>Download encrypted files or copy shareable ciphertext.</p></div>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <section id="app" class="app">
+    <div class="card">
+      <h2>Enterprise-grade Text Encryption</h2>
+      <label>Enter Text</label>
+      <textarea id="plaintext" rows="4" placeholder="Type your secret..."></textarea>
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Enter strong passphrase"/>
+      <div class="buttons">
+        <button class="primary" onclick="encryptText()">🔐 Encrypt</button>
+        <button class="primary" onclick="decryptText()">🔓 Decrypt</button>
+        <button class="secondary" onclick="copyOutput()">📋 Copy</button>
+        <button class="secondary" onclick="downloadJSON()">💾 Download</button>
+        <input type="file" id="fileInput" hidden onchange="loadJSON(event)"/>
+        <button class="secondary" onclick="fileInput.click()">📂 Upload</button>
+        <button class="secondary" onclick="clearAll()">🧹 Clear</button>
+      </div>
+      <label>Output</label>
+      <div id="output" class="output"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="features">
+    <h3>About SecureText</h3>
+    <p><b>SecureText</b> is a production of <b>Slash Mark Pvt. Limited</b>.<br>
+    Our mission: provide fast, reliable, enterprise-grade encryption tools that prioritize privacy.<br>
+    All encryption happens locally, with no server data transfer.</p>
+  </section>
+
+  <!-- POLICY -->
+  <section id="policy" class="features">
+    <h3>Privacy & Security Policy</h3>
+    <p><b>SecureText</b> never collects or shares your data.<br>
+    All cryptographic operations occur in-browser.<br>
+    Lost passwords cannot be recovered, ensuring maximum security.</p>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="features">
+    <h3>Contact Us</h3>
+    <p>📞 <b>7058504820</b><br>📧 <b>kunalkuranjekar@gamil.com</b></p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 SecureText | A <b>Slash Mark Pvt. Limited</b> Production | 
+      <a href="#policy">Privacy</a> | <a href="#policy">Terms</a> | <a href="#contact">Contact</a>
+    </p>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const enc=new TextEncoder(),dec=new TextDecoder(),out=document.getElementById("output"),fileInput=document.getElementById("fileInput");
+    const toB64=b=>btoa(String.fromCharCode(...b)),fromB64=s=>new Uint8Array([...atob(s)].map(c=>c.charCodeAt(0)));
+    const toast=(m,t)=>{let e=document.getElementById("toast");e.innerText=m;e.className="toast show "+t;setTimeout(()=>e.className="toast",3000);};
+    const goto=id=>document.getElementById(id).scrollIntoView({behavior:'smooth'});
+
+    async function deriveKey(p,s){
+      const km=await crypto.subtle.importKey("raw",enc.encode(p),{name:"PBKDF2"},false,["deriveKey"]);
+      return crypto.subtle.deriveKey({name:"PBKDF2",salt:s,iterations:250000,hash:"SHA-256"},
+        km,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+    }
+    async function encryptText(){
+      let pt=document.getElementById("plaintext").value,p=document.getElementById("password").value;
+      if(!pt||!p)return toast("Enter text and password","error");
+      try{
+        const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+        const key=await deriveKey(p,salt),ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,enc.encode(pt)));
+        const bundle={v:1,alg:"AES-GCM",kdf:"PBKDF2-SHA256",iter:250000,salt:toB64(salt),iv:toB64(iv),ct:toB64(ct)};
+        out.innerText=`v1:${bundle.salt}:${bundle.iv}:${bundle.ct}`;window._lastBundle=bundle;toast("Encryption successful ✅","success");
+      }catch(e){toast("Encryption failed ❌","error");}
+    }
+    async function decryptText(){
+      let txt=out.innerText.trim(),p=document.getElementById("password").value;if(!txt||!p)return toast("Need ciphertext + password","error");
+      try{
+        let b=txt.startsWith("{")?JSON.parse(txt):(()=>{let x=txt.split(":");return{salt:x[1],iv:x[2],ct:x[3]}})();
+        const key=await deriveKey(p,fromB64(b.salt)),pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:fromB64(b.iv)},key,fromB64(b.ct));
+        document.getElementById("plaintext").value=dec.decode(pt);toast("Decryption successful ✅","success");
+      }catch(e){toast("Decryption failed ❌","error");}
+    }
+    const copyOutput=()=>{if(out.innerText)navigator.clipboard.writeText(out.innerText).then(()=>toast("Copied 📋","success"));}
+    const downloadJSON=()=>{if(!window._lastBundle)return toast("No encrypted data","error");
+      const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(window._lastBundle,null,2)],{type:"application/json"}));
+      a.download=`secret_${Date.now()}.enc.json`;a.click();toast("Downloaded 💾","success");}
+    const loadJSON=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=x=>{out.innerText=x.target.result;toast("File loaded 📂","success");};r.readAsText(f);}
+    const clearAll=()=>{["plaintext","password"].forEach(id=>document.getElementById(id).value="");out.innerText="";window._lastBundle=null;fileInput.value="";toast("Cleared ✨","success");}
+  </script>
+</body>
+</html>
